@@ -12,5 +12,5 @@ authors = [{ name = "Kevin G. Schlosser" }]
 requires-python = ">=3.9"
 dependencies = ["six"]
 
-[tool.setuptools]
-packages = ["nvapi"]
+[tool.setuptools.packages.find]
+include = ["nvapi*"]
