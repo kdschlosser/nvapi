@@ -263,7 +263,7 @@ PFN_D3D10_CREATE_DEVICE1 = ctypes.WINFUNCTYPE(
 
 try:
     rdpd3d = ctypes.windll.RDPD3D
-except OSError:
+except (OSError, AttributeError):
     rdpd3d = None
 
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,9 @@ name = "nvapi"
 version = "0.1.0"
 description = "NVIDIA NVAPI SDK port to Python -- GPU/display management and monitoring"
 readme = "README.md"
-license = { file = "LICENSE" }
+# LICENSE holds the MIT terms for this port and NVIDIA's notice for the SDK it is ported from
+license = "MIT AND LicenseRef-NVIDIA-Proprietary"
+license-files = ["LICENSE"]
 authors = [{ name = "Kevin G. Schlosser" }]
 requires-python = ">=3.9"
 dependencies = ["six"]

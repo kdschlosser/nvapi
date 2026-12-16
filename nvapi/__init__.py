@@ -2851,6 +2851,33 @@ class PhysicalGPU(object):
         return res
 
     @property
+    def utilization(self):
+        """How busy each utilization domain is right now, in percent: index 0 is the graphics engine, 1 the frame buffer
+        (memory), 2 the video engine, 3 the bus interface. A domain this GPU does not report is None.
+
+        One driver call. Unlike ``performance_monitor['utilization']`` it does not depend on the legacy performance-state
+        flag (clear on recent GPUs, where ``performance_monitor`` comes back empty), and it does not build the state table.
+        """
+        pDynamicPstatesInfoEx = NV_GPU_DYNAMIC_PSTATES_INFO_EX()
+        pDynamicPstatesInfoEx.version = NV_GPU_DYNAMIC_PSTATES_INFO_EX_VER
+        nvStatus = NvAPI_GPU_GetDynamicPstatesInfoEx(self._hPhysicalGpu, ctypes.byref(pDynamicPstatesInfoEx))
+        if NvAPI_Status.NVAPI_OK != nvStatus:
+            szDesc = NvAPI_ShortString()
+            NvAPI_GetErrorMessage(nvStatus, szDesc)
+            raise RuntimeError("NvAPI_GPU_GetDynamicPstatesInfoEx returned %s (%d)" % (szDesc.value.decode('ascii', 'replace'), nvStatus))
+
+        res = []
+
+        for i in range(NVAPI_MAX_GPU_UTILIZATIONS):
+            util = pDynamicPstatesInfoEx.utilization[i]
+            if util.bIsPresent:
+                res.append(util.percentage)
+            else:
+                res.append(None)
+
+        return res
+
+    @property
     def current_pstate(self):
         pCurrentPstate = NV_GPU_PERF_PSTATE_ID()
         nvStatus = NvAPI_GPU_GetCurrentPstate(self._hPhysicalGpu, ctypes.byref(pCurrentPstate))
